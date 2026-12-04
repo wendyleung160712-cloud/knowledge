@@ -697,6 +697,9 @@ function stopListen() {
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">广州版 · 三上</p>
             <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">周末刷词 U1–U4</h1>
             <p className="mt-1 text-sm text-slate-500">先学后测 · 听写手写判对错 · 音标跟读 · 每日练</p>
+            <a href="../study/" className="mt-2 inline-block text-sm font-bold text-emerald-700 underline decoration-emerald-300 underline-offset-2">
+              知识图谱诊断 · 背单词闯关
+            </a>
           </div>
           <BookOpen className="h-8 w-8 shrink-0 text-emerald-500 sm:h-9 sm:w-9" />
         </div>

@@ -4,7 +4,11 @@
 
 ## 在线访问（GitHub Pages）
 
-https://wendyleung160712-cloud.github.io/knowledge/
+- 七上刷词：https://wendyleung160712-cloud.github.io/knowledge/
+- 三上刷词：https://wendyleung160712-cloud.github.io/knowledge/grade3/
+- 知识小径（图谱诊断 + 背单词）：https://wendyleung160712-cloud.github.io/knowledge/study/
+
+Pages 从 `gh-pages` 分支发布。推到 `main` 后，`.github/workflows/pages.yml` 会构建上面三个应用并更新 `gh-pages`。本地可以先跑 `bash scripts/build-pages.sh`。
 
 ## 本地运行
 
