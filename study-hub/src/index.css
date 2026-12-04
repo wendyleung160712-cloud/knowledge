@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  color: #1c1917;
+  background: #f4efe6;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f4efe6;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  font-size: 16px;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+.safe-pb {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .print-block { display: block !important; }
+}

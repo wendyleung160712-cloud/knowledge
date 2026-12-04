@@ -1,0 +1,60 @@
+name: Publish GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build 七上周末刷词
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Build 三上周末刷词
+        working-directory: grade3-weekend-vocab
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Build 知识小径
+        working-directory: study-hub
+        run: |
+          npm ci
+          npm test
+          npm run lint
+          npm run build
+
+      - name: Assemble site
+        run: |
+          rm -rf site
+          mkdir -p site/grade3 site/study
+          cp -a dist/. site/
+          cp -a grade3-weekend-vocab/dist/. site/grade3/
+          cp -a study-hub/dist/. site/study/
+          touch site/.nojekyll
+
+      - name: Publish gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          commit_message: "Pages: 七上 + 三上 + 知识小径"
